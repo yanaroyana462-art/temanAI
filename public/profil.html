@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Yana Abu Fillah | KaffahMedia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0b0d11;
+            --card: #16181d;
+            --text: #ffffff;
+            --muted: #a0a0a0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 20px 10px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 100%;
+            background: var(--card);
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        /* Header */
+        .header {
+            padding: 40px 20px 25px;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(212, 175, 55, 0.08), transparent);
+        }
+
+        .profile-img {
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            padding: 4px;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        header h1 { font-size: 3rem; margin: 0; background: linear-gradient(to right, #bfa063, #f5e0b7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header p { font-size: 13px; color: var(--muted); margin-top: 5px; }
+
+        /* Body */
+        .content { padding: 0 20px 30px; }
+
+        .quote {
+            background: rgba(212, 175, 55, 0.05);
+            padding: 20px;
+            border-radius: 18px;
+            font-style: italic;
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+
+        .mission {
+            font-size: 14px;
+            color: #ccc;
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+        .mission b { color: var(--gold); }
+
+        /* Animated Title */
+        .catalog-title {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .waviy { font-weight: 700; font-size: 16px; color: var(--gold); letter-spacing: 4px; }
+        .waviy span {
+            display: inline-block;
+            animation: bounce 2s infinite;
+            animation-delay: calc(.1s * var(--i));
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); color: #fff; }
+        }
+
+        /* Grid Produk */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 15px;
+            text-align: center;
+            transition: 0.3s;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .item:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-3px);
+        }
+
+        .item img {
+            width: 100%;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .item h5 { font-size: 13px; color: var(--gold); margin-bottom: 5px; }
+        .item p { font-size: 10px; color: var(--muted); line-height: 1.4; flex-grow: 1; margin-bottom: 10px; }
+
+        .btn-mini {
+            font-size: 10px;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 4px 12px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* Social */
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .icon-link {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+        .icon-link:hover { background: var(--gold); }
+        .icon-link img { width: 18px; filter: brightness(0) invert(1); }
+
+        /* Footer */
+        .footer {
+            padding: 30px 20px;
+            background: #000;
+            text-align: center;
+        }
+
+        .addr { font-size: 12px; color: #888; margin-bottom: 20px; }
+
+        .btn-full {
+            display: block;
+            padding: 15px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .bg-wa { background: #25d366; color: white; }
+        .bg-outline { border: 1px solid var(--gold); color: var(--gold); }
+        .btn-full:hover { transform: scale(1.02); }
+
+   /* Tech Stack Section */
+.expertise-section {
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.tech-badge {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.3s;
+}
+
+.tech-badge:hover {
+    border-color: var(--gold);
+    color: var(--text);
+    background: rgba(212, 175, 55, 0.05);
+}
+
+.tech-badge img {
+    width: 14px;
+    filter: grayscale(1) brightness(1.5);
+} </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header">
+            <img src="https://blogger.googleusercontent.com/img/a/AVvXsEhm2I5NiUGgSNMOTRZD0p9pPuL20PBk0dwOaaFCk0JYTR8lj65JDhEOhluz2Mx_lQ-OAxuSmc_bZYJBt0x9Lr6tpuA7-qq-uMINEbZLwbVswEhXBqEYgLV96Zictq8vOnwMi73b1UE9LrUoSKvrF5ylBRNQN18kEMQhuuXdEGoL7hheRrll01tYLeJGsMTT=s150" class="profile-img">
+            <h2>Yana Abu Fillah</h2>
+           
+        <p>Expert in AI Integration & Cloud Automation</p><br>
+        <h1>Solusi Digital Tepat Guna</h1>
+        <p>Mengubah logika rumit menjadi aplikasi praktis yang memudahkan hidup Anda.</p>
+    </header>
+
+        <div class="content">
+            <div class="quote">
+                "Untuk membangun pondasi kehidupan kaum muslimin yang mampu bersaing dalam kancah peradaban, kami mengintegrasikan teknologi dalam pengelolaan amal ibadah dengan ketajaman visi ideologis dan spiritual."
+            </div>
+
+            <div class="mission">
+                Setiap produk di <b>KaffahMedia Digital Production</b> dirancang sebagai <i>wasilah</i> agar umat tumbuh lebih mandiri, berdaya saing, dan tetap terjaga dalam koridor syariat.
+            </div>
+
+            <div class="catalog-title">
+                <div class="waviy">
+                    <span style="--i:1">K</span><span style="--i:2">A</span><span style="--i:3">T</span><span style="--i:4">A</span><span style="--i:5">L</span><span style="--i:6">O</span><span style="--i:7">G</span>
+                    &nbsp;
+                    <span style="--i:8">P</span><span style="--i:9">R</span><span style="--i:10">O</span><span style="--i:11">D</span><span style="--i:12">U</span><span style="--i:13">K</span>
+                </div>
+            </div>
+
+            <div class="grid">
+                <a href="https://managemen-keluarga.web.app/" class="item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiyNYNt2bdIJ8nzTv58hUvzBwTY91Gg80LNf0cB0V4vPTbgvtNDXEBYCA6SoW1il1j1THmyY5gdNk82bzqgpx5IVuGNyeid6gVUO1o_BH5kDq42sfVbyjI_ZwkeWaFa6zrhEPQAOf34GSAu1YomXmEzc_vQu0xu61r3mFevltYezTSDMZqbpSqonPyt8QVh/s320/dreamina-2026-01-21-1691-Isolate%20the%20%27Logic%20Balancer%27%20icon%20on%20the....jpeg">
+                    <h5>Logic Balancer</h5>
+                    <p>AI Ekonomi Rumah Tangga Islami</p>
+                    <span class="btn-mini">Detail</span>
+                </a>
+                <a href="https://family-empowerment.web.app" class="item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjeOiBh3pPRSf3mzXi9pmsgkjSjsqyo8XpnoNznY0qWb7_FvWQ6yBQFliaZOniuw_sxYj85jA9oapHsdrpHP5c25XULDC0HSaAZ84FWIdV5nh08xf7jW-a7UAleT59PsI-A6rrQUy7ndOdEjYRjNezUVD9fdj1BEkdy1mslWSgFc0qco34xIJTZAcjQUNGr/s320/dreamina-2026-01-21-5662-Isolate%20the%20%27Family%20Empowerment%27%20icon,%20t....jpeg">
+                    <h5>Family Empowerment</h5>
+                    <p>Monitoring Amanah Ibadah</p>
+                    <span class="btn-mini">Detail</span>
+                </a>
+                <a href="https://kaffahmedia-detox.web.app" class="item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiqUbuV-ZzuU1Tro0drHxIpn-ZZXsMxsZDJc8CNYGI7kxZRc5_QBo4SaKGUW3bL9EQ2SeU9eAY49Uio507GBUTIH_iVzgJm4xzlmF53yBF49579jcbT3o-V9haxf9u2Gf0d7MEECsbAk3Up26kW_jvJMLW2N4hGAfTDbf3_aX77O8IzN6TAat_zBi7BwhxG/s320/dreamina-2026-01-21-4536-Isolate%20the%20%27Digital%20Detox%20Premium%27%20icon....jpeg">
+                    <h5>Digital Detox</h5>
+                    <p>Atasi Ketergantungan Gadget</p>
+                    <span class="btn-mini">Detail</span>
+                </a>
+                <a href="https://waris-app.web.app/" class="item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEidbuNE805SF6qETuNhga9Q2IqQvWeNA6EbDZkGM5qdJHS-QVpPysrRdV0OFbvQImB8kyeOcEqiQUIiCShLbPfH3GpvtQLztPm6PODjYs1pjzYsieAYFV8wfJgy8ZF2Ux9-6esIuE68eY3ZzK0wywHLcWcMz6SX8TeU1vkAtzigp4K-QJwUpEI1FpDlS0Om/s320/dreamina-2026-01-21-3338-Isolate%20the%20%27Kalkulator%20Waris%27%20icon%20on%20t....jpeg">
+                    <h5>Kalkulator Waris</h5>
+                    <p>Hitung Waris Berbasis AI Gemini</p>
+                    <span class="btn-mini">Detail</span>
+                </a>
+                <a href="https://bioqu.id/undercontruction" class="item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgcC_OLSkUfX-84MPxipFnTM6SzqzxeR6NiCcVZVg01uxBbWi-KPsNO6jXsoPQRfY8i6fbv2fSnqz7oGVETh0oYl_BFgQ3SBwE9nFLSNvZwYFYuwwzYc05TbCTJ_E09WADoP0SNY9DLIwaxpMRLSBC8l7fnQejc1hyGm3-GU95OwyEchzdzF-zo4WkQNqzo/s320/dreamina-2026-01-24-9440-Modern,%20friendly%20logo,%20merging%20a%20handsha....jpeg">
+                    <h5>WaktuKita</h5>
+                    <p>Tukar Keahlian & Komunitas</p>
+                    <span class="btn-mini">Detail</span>
+                </a>
+                <a href="https://digital-audit-2026.web.app/" class="item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiM9Lj3xxKjKrj_rpvgXFQAAWHpOWdLQ54Vm06JC6uRxCkDFTe5DBvyGkk037ZOTxTme5VR26vEbhdLRTN2sCgggOO8lvRGxkPb_7EfKycFB9QWGz_Rrw_-jtaGuphq8vxHl_jQg_i9Acs8M9RoU_rkYCdyy5YlCW4rrtGzTmBdm94PKXObXb7sky3XFVCH/s320/dreamina-2026-01-23-9598-Concept%20logo%20for%20_digital%20audit_,%20combin....jpeg">
+                    <h5>Parenting Audit</h5>
+                    <p>Deteksi Risiko Algoritma Anak</p>
+                    <span class="btn-mini">Detail</span>
+                </a>
+                <a href="https://teman-ai-6919a.web.app/" class="item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEga6vQy2kHPdlectNTM09kG5pg0AY9je-Oh1HoBTrjjazxz3EyMCbBTIvDJ-mqzhqcR-FqoP06qRH-AqCzkoVvVaOEO3FQDqyX_pNU195x-gmEBKlXFzQkGJr86H5t8zUl8SFQtFpcHSXjqpHy_b15WJxN4miR8-88Ft338ms1FFDLWlFSWrpamvPjOKDNq/s320/dreamina-2026-01-24-8530-Modern%20and%20friendly%20logo%20for%20an%20AI%20compa....jpeg">
+                    <h5>Teman AI</h5>
+                    <p>Sahabat Refleksi Berbasis AI</p>
+                    <span class="btn-mini">Detail</span>
+                </a>
+                 <a href="https://upgrading-amal.web.app/" class="item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh3gQkeVH78fp6ZEMmEaRq5oaoxRFNTaevzVyYfwVfPhc8R-c7jAL55KWAFarjRrm87FTAn-lpF0zrlsgLyPmVShLcs0gHVCw7brSYIWWifdQS6O1Fr3lOjQabP7LQ7sPkjmWqpzmb0anHD-8cwD7mYj34qifMMr3gdDOgseoobf79ylrFsH-P70WoQSX9W/s320/dreamina-2026-01-30-8710-Minimalist_flat_vector_logo__combining_I...-removebg-preview.png">
+                    <h5>Ibadah Tracker AI</h5>
+                    <p>Upgrading amal mentor AI</p>
+                    <span class="btn-mini">Detail</span>
+                </a>
+                 <a href="https://kitab-talim.vercel.app/" class="item">
+                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiKeqAvFiBB4oeoonWEDLgr1TTD8NOIJCAVXuLIIzlftV0wN3LXKxm_BR5fc8sjCsev1yTZ5TqvkgUQJ5eyM1LosNxWkSis79q_9AORQChJGVTAacR9kvVchEQ6elJh7-Hhyphenhyphen65sq6ZMbivUPdkLJThfQYKVWo9hyphenhyphenHTwz1nUFpMDD1pgQrOJ3cp17QQT-L_1/s200/dreamina-2026-02-03-9391-Minimalist%20and%20modern%20logo%20for%20digital%20b....jpeg">
+                    <h5>Kitab Talim Mutaalim</h5>
+                    <p>Buku Digital kitab Talim</p>
+                    <span class="btn-mini">Detail</span>
+                </a>
+                
+            </div>
+         
+    
+   
+
+    <div style="background: linear-gradient(145deg, rgba(191,160,99,0.1), rgba(191,160,99,0.02)); padding: 25px; border-radius: 20px; border: 1px solid rgba(191,160,99,0.2);">
+        <h3 style="color: var(--accent); margin-top: 0; display: flex; align-items: center; font-size: 1.2rem;">
+            <span style="margin-right: 10px;">🛡️</span> Keamanan & Privasi
+        </h3>
+        <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 0;">
+            Data Anda dienkripsi dengan standar industri. Kami memastikan privasi pengguna tetap terjaga melalui protokol keamanan berlapis.
+        </p>
+    </div>
+</section>
+<div class="expertise-section">
+    <h2 class="section-title">Keahlian & Teknologi</h2>
+    <div class="tech-grid">
+        <div class="tech-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968263.png" alt="JS"> 
+            Fullstack Development
+        </div>
+        <div class="tech-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/11865/11865338.png" alt="AI"> 
+            AI Integration (Gemini/LLM)
+        </div>
+        <div class="tech-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png" alt="Cloud"> 
+            Firebase Cloud Ecosystem
+        </div>
+        <div class="tech-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/919/919851.png" alt="React"> 
+            Web App Architecture
+        </div>
+        <div class="tech-badge">
+            <img src="https://cdn-icons-png.flaticon.com/512/2103/2103633.png" alt="Strategy"> 
+            Digital Strategy
+       
+        </div>
+    </div>
+</div>
+
+            <div class="socials">
+                <a href="https://kaffahmedia.web.id/" class="icon-link"><img src="https://cdn-icons-png.flaticon.com/512/1006/1006771.png"></a>
+                <a href="https://facebook.com/yana.abu.fillah" class="icon-link"><img src="https://cdn-icons-png.flaticon.com/512/124/124010.png"></a>
+                <a href="https://instagram.com/abu_fillah24" class="icon-link"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png"></a>
+                <a href="https://linkedin.com/in/yana-royana-43133a2b3/" class="icon-link"><img src="https://cdn-icons-png.flaticon.com/512/174/174857.png"></a>
+          
+            </div>
+            
+        </div>
+
+        <footer class="footer">
+            <div class="addr">
+                <b style="color:var(--gold)">KaffahMedia Hub</b><br>
+                Jl. Sukabumi–Cianjur KM 15, Gekbrong
+            </div>
+            <a href="https://wa.me/6285959166294" class="btn-full bg-wa">📲 Hubungi via WhatsApp</a>
+           
+            <p style="font-size: 10px; color: #444; margin-top: 15px;">© 2026 KaffahMedia Digital Production</p>
+        </footer>
+    </div>
+
+</body>
+</html>

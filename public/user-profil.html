@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Kamu - Sahabat Refleksi AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEga6vQy2kHPdlectNTM09kG5pg0AY9je-Oh1HoBTrjjazxz3EyMCbBTIvDJ-mqzhqcR-FqoP06qRH-AqCzkoVvVaOEO3FQDqyX_pNU195x-gmEBKlXFzQkGJr86H5t8zUl8SFQtFpcHSXjqpHy_b15WJxN4miR8-88Ft338ms1FFDLWlFSWrpamvPjOKDNq/s320/dreamina-2026-01-24-8530-Modern%20and%20friendly%20logo%20for%20an%20AI%20compa....jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    </style>
+</head>
+<body class="p-4 md:p-8 pb-32">
+
+    <div class="max-w-md mx-auto">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-extrabold text-slate-900">Profil Kamu</h1>
+            <p id="userEmail" class="text-slate-500">Memuat email...</p>
+        </header>
+
+        <div class="bg-white p-6 rounded-2xl shadow-md">
+            <form id="formProfil">
+                <label for="namaUser" class="block text-sm font-bold text-slate-700 mb-2">Nama Panggilan</label>
+                <input type="text" id="namaUser" class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition" placeholder="Nama panggilanmu...">
+                <button type="submit" class="mt-4 w-full bg-slate-800 text-white font-bold py-3 rounded-lg shadow-lg hover:bg-slate-700 transition-all active:scale-95">
+                    Simpan Perubahan
+                </button>
+            </form>
+            <button id="btnLogout" class="mt-4 w-full bg-rose-600 text-white font-bold py-3 rounded-lg shadow-lg hover:bg-rose-700 transition-all active:scale-95">
+                Keluar (Logout)
+            </button>
+        </div>
+    </div>
+
+    <!-- Popup Upgrade (diperlukan oleh tombol navbar) -->
+    <div id="popupUpgrade" class="hidden fixed inset-0 bg-gray-900 bg-opacity-60 flex justify-center items-center p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-lg text-center w-full max-w-xs">
+            <h3 class="font-bold text-lg mb-2 text-amber-600">Upgrade ke Versi Pro!</h3>
+            <p class="text-slate-600 mb-4">Dapatkan fitur eksklusif dan dukungan penuh.</p>
+            <p class="text-sm text-slate-500 mb-2">Mulai uji coba gratis 3 hari Anda sekarang!</p>
+            <div class="mt-6">
+                <button id="btnUpgradeViaWA" class="bg-amber-500 text-white px-6 py-3 rounded-lg font-semibold w-full">Upgrade via WhatsApp</button>
+            </div>
+            <p class="text-xs text-slate-400 mt-3"> silahkan donasi Rp 25.000/bulan untuk melanjutkan.</p>
+            <button onclick="tutupUpgrade()" class="mt-4 bg-slate-300 text-slate-800 px-6 py-2 rounded-lg font-semibold w-full">Nanti Saja</button>
+        </div>
+    </div>
+
+    <!-- Floating Navbar (disalin dari dashboard.html untuk konsistensi) -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-sm border-t border-slate-200">
+        <div class="max-w-md mx-auto flex justify-around items-center h-16">
+            <a href="dashboard.html" class="flex flex-col items-center justify-center text-slate-600 hover:text-amber-600 transition-colors w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                <span class="text-xs font-medium">Dasbor</span>
+            </a>
+            <a href="histori.html" class="flex flex-col items-center justify-center text-slate-600 hover:text-amber-600 transition-colors w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span class="text-xs font-medium">Riwayat</span>
+            </a>
+            <a href="progres.html" class="flex flex-col items-center justify-center text-slate-600 hover:text-amber-600 transition-colors w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                <span class="text-xs font-medium">Progres</span>
+            </a>
+            <a href="user-profil.html" class="flex flex-col items-center justify-center text-amber-600 font-bold w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                <span class="text-xs font-medium">Profil</span>
+            </a>
+            <button onclick="tampilkanUpgrade()" class="flex flex-col items-center justify-center text-slate-600 hover:text-amber-600 transition-colors w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                <span class="text-xs font-medium">Upgrade</span>
+            </button>
+        </div>
+    </nav>
+
+    <script src="firebase-init.js"></script>
+    <script src="common.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputNama = document.getElementById('namaUser');
+            const userEmailEl = document.getElementById('userEmail');
+            const btnLogout = document.getElementById('btnLogout');
+            const btnUpgradeViaWA = document.getElementById('btnUpgradeViaWA');
+            
+            auth.onAuthStateChanged(user => {
+                if (user) {
+                    // Pengguna sudah login
+                    const userRef = firestore.collection('users').doc(user.uid);
+                    userEmailEl.textContent = user.email;
+                    
+                    // Ambil nama dari Firestore
+                    userRef.get().then(doc => {
+                        if (doc.exists) {
+                            inputNama.value = doc.data().nama || '';
+                        } else {
+                            // Jika dokumen belum ada, gunakan dari localStorage sebagai fallback
+                            inputNama.value = localStorage.getItem('namaUser') || '';
+                        }
+                    }).catch(error => {
+                        console.error("Gagal mengambil data profil:", error);
+                        inputNama.value = localStorage.getItem('namaUser') || ''; // Fallback
+                    });
+
+                    // Fungsi Logout
+                    btnLogout.addEventListener('click', () => {
+                        auth.signOut().then(() => {
+                            console.log('Logout berhasil');
+                            localStorage.removeItem('namaUser'); // Hapus cache nama saat logout
+                            window.location.href = 'index.html';
+                        }).catch(error => {
+                            console.error('Logout gagal:', error);
+                        });
+                    });
+
+                    // Fungsi Simpan Nama ke Firestore
+                    document.getElementById('formProfil').addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        const namaBaru = inputNama.value;
+                        if (namaBaru) {
+                            userRef.update({ nama: namaBaru }).then(() => {
+                                localStorage.setItem('namaUser', namaBaru); // Update cache di local storage
+                                alert('Nama berhasil disimpan!');
+                            }).catch(error => {
+                                alert('Gagal menyimpan nama. Coba lagi nanti.');
+                                console.error("Error updating name: ", error);
+                            });
+                        } else {
+                            alert('Nama tidak boleh kosong.');
+                        }
+                    });
+
+                    // Fungsi Upgrade via WA
+                    btnUpgradeViaWA.addEventListener('click', () => {
+                        const namaUser = inputNama.value || "Pengguna";
+                        const emailUser = user.email;
+                        const nomorWA = "6285794506290"; // Nomor WA tujuan
+
+                        const pesan = `Halo, saya ingin upgrade akun Sahabat Refleksi AI ke versi Pro.\n\nNama: ${namaUser}\nEmail: ${emailUser}\n\nMohon informasinya, terima kasih.`;
+                        const urlWA = `https://wa.me/${nomorWA}?text=${encodeURIComponent(pesan)}`;
+
+                        window.open(urlWA, '_blank');
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

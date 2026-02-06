@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sahabat Refleksi AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #e2e8f0; }
+        .card { background: white; border-radius: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); padding: 20px; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+        .cal-cell { 
+            aspect-ratio: 1; display: flex; align-items: center; justify-content: center; 
+            font-size: 12px; border-radius: 10px; background: #f8fafc; color: #475569;
+        }
+        .today { border: 2px solid #fbbf24; color: #b45309; font-weight: 800; }
+        .filled { background: #fbbf24 !important; color: white !important; font-weight: 800; }
+        textarea { border: 1px solid #e2e8f0; transition: all 0.3s; }
+        textarea:focus { border-color: #fbbf24; outline: none; box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.2); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-md mx-auto">
+        <div class="flex justify-between items-center mb-4 px-2">
+            <button onclick="tampilkanPanduan()" class="text-xs text-slate-500 hover:text-slate-800 font-semibold transition-colors">Panduan</button>
+            <a href="profil.html" class="text-xs text-slate-500 hover:text-slate-800 font-semibold transition-colors">Profil</a>
+        </div>
+
+        <div class="text-center mb-6">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEga6vQy2kHPdlectNTM09kG5pg0AY9je-Oh1HoBTrjjazxz3EyMCbBTIvDJ-mqzhqcR-FqoP06qRH-AqCzkoVvVaOEO3FQDqyX_pNU195x-gmEBKlXFzQkGJr86H5t8zUl8SFQtFpcHSXjqpHy_b15WJxN4miR8-88Ft338ms1FFDLWlFSWrpamvPjOKDNq/s320/dreamina-2026-01-24-8530-Modern%20and%20friendly%20logo%20for%20an%20AI%20compa....jpeg" alt="Sahabat Refleksi AI Logo" class="w-24 h-24 mx-auto mb-4 rounded-full">
+            <h1 id="sapaan" class="text-2xl font-extrabold text-slate-900">Halo, Teman!</h1>
+            <p class="text-slate-600 text-sm">Bagaimana perasaanmu hari ini?</p>
+        </div>
+
+        <div class="card mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xs font-extrabold text-slate-500 uppercase tracking-widest">Jejak Refleksi</h3>
+                <span id="calMonthDisplay" class="text-sm font-bold text-amber-600">Januari 2026</span>
+            </div>
+            <div id="wadahAngka" class="calendar-grid">
+                </div>
+        </div>
+
+        <div class="space-y-4">
+            <div class="card border-l-4 border-rose-400">
+                <label class="block text-xs font-bold text-rose-500 uppercase mb-2">Ceritakan Pengalaman buruk hari ini   🌑</label>
+                <textarea id="halBuruk" class="w-full p-2 text-sm rounded-lg" rows="2" placeholder="Ceritakan yang mengganjal..."></textarea>
+            </div>
+
+            <div class="card border-l-4 border-emerald-400">
+                <label class="block text-xs font-bold text-emerald-500 uppercase mb-2">Hal baik yang di alami hari ini yang patut disyukuri ☀️</label>
+                <textarea id="halBaik" class="w-full p-2 text-sm rounded-lg" rows="2" placeholder="Satu hal kecil yang bikin senyum..."></textarea>
+            </div>
+
+            <div class="card border-l-4 border-fuchsia-400">
+                <label class="block text-xs font-bold text-fuchsia-500 uppercase mb-2">Apa yang paling kamu sukai? ❤️</label>
+                <textarea id="halSuka" class="w-full p-2 text-sm rounded-lg" rows="2" placeholder="Hobi, minat, atau apa pun..."></textarea>
+            </div>
+
+            <div class="card border-l-4 border-slate-400">
+                <label class="block text-xs font-bold text-slate-500 uppercase mb-2">Apa yang paling kamu benci? 💔</label>
+                <textarea id="halBenci" class="w-full p-2 text-sm rounded-lg" rows="2" placeholder="Hal-hal yang membuatmu tidak nyaman..."></textarea>
+            </div>
+
+            <div class="card border-l-4 border-sky-400">
+                <label class="block text-xs font-bold text-sky-500 uppercase mb-2">Ceritakan apa rencanamu Besok 🚀</label>
+                <textarea id="rencana" class="w-full p-2 text-sm rounded-lg" rows="2" placeholder="Apa misi besok?"></textarea>
+            </div>
+
+            <button onclick="prosesAI()" id="btnProses" class="w-full bg-black text-white py-4 rounded-2xl font-bold shadow-lg active:scale-95 transition-all">
+                Tanya Sahabat AI
+            </button>
+        </div>
+
+        <div id="hasilAI" class="hidden mt-8 card bg-amber-50 border border-amber-100">
+            <div class="flex items-center mb-3">
+                <span class="text-xl mr-2">✨</span>
+                <span class="font-bold text-slate-800">Analisa Sahabat AI:</span>
+            </div>
+            <p id="teksAnalisa" class="text-slate-700 leading-relaxed text-sm italic"></p>
+            <button onclick="shareWA()" class="mt-4 w-full bg-green-500 text-white py-2 rounded-xl text-xs font-bold uppercase tracking-wider shadow-md">Kirim ke WhatsApp</button>
+        </div>
+
+        <div class="text-center mt-8">
+            <button onclick="tampilkanInfaq()" class="text-xs inline-block bg-amber-100 text-amber-800 font-semibold hover:bg-amber-200 transition-colors py-2 px-5 rounded-full shadow-sm">
+                Bantu Pengembang ☕
+            </button>
+        </div>
+    </div>
+
+    <!-- Popup Infaq -->
+    <div id="popupInfaq" class="hidden fixed inset-0 bg-gray-900 bg-opacity-60 flex justify-center items-center p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-lg text-center w-full max-w-xs">
+            <h3 class="font-bold text-lg mb-2 text-slate-800">Infaq untuk Pengembang</h3>
+            <p class="text-slate-600">DANA</p>
+            <p class="text-2xl font-bold my-2 text-slate-900">085794506290</p>
+            <p class="text-slate-600 mb-6">a.n. Yana Royana</p>
+            <button onclick="tutupInfaq()" class="bg-rose-500 text-white px-6 py-2 rounded-lg font-semibold">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Popup Panduan -->
+    <div id="popupPanduan" class="hidden fixed inset-0 bg-gray-900 bg-opacity-60 flex justify-center items-center p-4">
+        <div class="bg-white p-6 rounded-2xl shadow-lg w-full max-w-sm">
+            <h3 class="font-bold text-lg mb-4 text-slate-800">Panduan Sahabat Refleksi</h3>
+            <div class="text-left text-sm text-slate-600 space-y-3">
+                <p>1. <strong>Isi Jurnal Harian:</strong> Ceritakan pengalaman baik, buruk, dan rencanamu di kolom yang tersedia.</p>
+                <p>2. <strong>Tanya Sahabat AI:</strong> Klik tombol untuk mendapatkan analisa dan masukan suportif dari AI berdasarkan ceritamu.</p>
+                <p>3. <strong>Lihat Jejak Refleksi:</strong> Kalender akan menandai hari-hari di mana kamu sudah mengisi jurnal.</p>
+                <p>4. <strong>Ganti Nama:</strong> Kamu bisa mengubah nama panggilanmu di halaman 'Profil'.</p>
+            </div>
+            <button onclick="tutupPanduan()" class="mt-6 w-full bg-slate-800 text-white py-2 rounded-lg font-semibold">Mengerti</button>
+        </div>
+    </div>
+    <script>
+        // --- GANTI API KEY KAMU DI SINI ---
+        const API_KEY = "AIzaSyD7zAdnz-nXABvZBC-mTuelLKk2x5CkTts"; 
+
+        function inisialisasi() {
+            let nama = localStorage.getItem('namaUser');
+            if (!nama) {
+                nama = prompt("Boleh tahu namamu?");
+                if (nama) localStorage.setItem('namaUser', nama);
+            }
+            document.getElementById('sapaan').innerText = `Halo, ${nama || 'Teman'}!`;
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const box = document.getElementById('wadahAngka');
+            const monthLabel = document.getElementById('calMonthDisplay');
+            if (!box) return;
+
+            box.innerHTML = "";
+            const skrg = new Date();
+            const thn = skrg.getFullYear();
+            const bln = skrg.getMonth();
+            const tglSkrg = skrg.getDate();
+
+            const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            monthLabel.innerText = `${namaBulan[bln]} ${thn}`;
+
+            let tgl1 = new Date(thn, bln, 1).getDay();
+            const offset = (tgl1 === 0 ? 6 : tgl1 - 1);
+            const jmlHari = new Date(thn, bln + 1, 0).getDate();
+
+            // Ambil history dari LocalStorage
+            const histori = JSON.parse(localStorage.getItem('userLogs') || "[]");
+
+            for (let i = 0; i < offset; i++) {
+                const empty = document.createElement('div');
+                empty.className = 'cal-cell bg-transparent';
+                box.appendChild(empty);
+            }
+
+            for (let d = 1; d <= jmlHari; d++) {
+                const cell = document.createElement('div');
+                cell.className = 'cal-cell';
+                cell.innerText = d;
+
+                const tglCek = `${thn}-${String(bln + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                
+                if (d === tglSkrg) cell.classList.add('today');
+                if (histori.includes(tglCek)) cell.classList.add('filled');
+                
+                box.appendChild(cell);
+            }
+        }
+
+       async function prosesAI() {
+    // 1. Cek Jeda Waktu (Rate Limiting di Sisi Client)
+    const waktuTerakhir = localStorage.getItem('waktuProsesTerakhir');
+    const waktuSekarang = new Date().getTime();
+    const enamJam = 6 * 60 * 60 * 1000;
+
+    if (waktuTerakhir && (waktuSekarang - waktuTerakhir < enamJam)) {
+        const sisaWaktu = enamJam - (waktuSekarang - waktuTerakhir);
+        const jam = Math.floor(sisaWaktu / (60 * 60 * 1000));
+        const menit = Math.ceil((sisaWaktu % (60 * 60 * 1000)) / (60 * 1000));
+        alert(`Kamu baru saja bertanya. Istirahat dulu ya, coba lagi dalam ${jam} jam ${menit} menit.`);
+        return;
+    }
+
+    // 2. Ambil Input Data
+    const payload = {
+        buruk: document.getElementById('halBuruk').value,
+        baik: document.getElementById('halBaik').value,
+        rencana: document.getElementById('rencana').value,
+        suka: document.getElementById('halSuka').value,
+        benci: document.getElementById('halBenci').value,
+        namaUser: localStorage.getItem('namaUser') || "Teman"
+    };
+
+    // Validasi input kosong
+    if(!payload.buruk && !payload.baik && !payload.rencana) {
+        return alert("Cerita dikit yuk! Isi salah satu kolom untuk memulai.");
+    }
+
+    // 3. Update UI Loading
+    const btn = document.getElementById('btnProses');
+    btn.innerText = "Sedang merenung...";
+    btn.disabled = true;
+
+    try {
+        // 4. Panggil Backend (Bukan API Google Langsung!)
+        // Endpoint '/api/refleksi' ini sesuai dengan yang ada di server.js
+        const response = await fetch('/api/refleksi', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+            // Tampilkan Hasil
+            document.getElementById('teksAnalisa').innerText = data.nasehat;
+            document.getElementById('hasilAI').classList.remove('hidden');
+            document.getElementById('hasilAI').scrollIntoView({ behavior: 'smooth' });
+
+            // Simpan status sukses
+            localStorage.setItem('waktuProsesTerakhir', new Date().getTime());
+            simpanKeHistory();
+        } else {
+            throw new Error(data.error || "Gagal mengambil nasehat");
+        }
+
+    } catch (error) {
+        console.error("Error:", error);
+        document.getElementById('teksAnalisa').innerText = "Maaf, aku sedang pening. Cek koneksi internetmu atau coba lagi nanti!";
+        document.getElementById('hasilAI').classList.remove('hidden');
+    } finally {
+        // Kembalikan Tombol
+        btn.innerText = "Tanya Sahabat AI";
+        btn.disabled = false;
+    }
+}
+
+        function simpanKeHistory() {
+            const skrg = new Date();
+            const tglHariIni = `${skrg.getFullYear()}-${String(skrg.getMonth() + 1).padStart(2, '0')}-${String(skrg.getDate()).padStart(2, '0')}`;
+            let histori = JSON.parse(localStorage.getItem('userLogs') || "[]");
+            
+            if (!histori.includes(tglHariIni)) {
+                histori.push(tglHariIni);
+                localStorage.setItem('userLogs', JSON.stringify(histori));
+                renderCalendar();
+            }
+        }
+
+        function shareWA() {
+            const teks = document.getElementById('teksAnalisa').innerText;
+            window.open(`https://wa.me/?text=${encodeURIComponent("Refleksi AI: " + teks)}`, '_blank');
+        }
+
+        function tampilkanInfaq() {
+            document.getElementById('popupInfaq').classList.remove('hidden');
+        }
+
+        function tutupInfaq() {
+            document.getElementById('popupInfaq').classList.add('hidden');
+        }
+
+        function tampilkanPanduan() {
+            document.getElementById('popupPanduan').classList.remove('hidden');
+        }
+
+        function tutupPanduan() {
+            document.getElementById('popupPanduan').classList.add('hidden');
+        }
+
+        // Jalankan saat halaman dibuka
+        window.onload = inisialisasi;
+    </script>
+</body>
+</html>
+

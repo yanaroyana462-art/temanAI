@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progres Mood - Sahabat Refleksi AI</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEga6vQy2kHPdlectNTM09kG5pg0AY9je-Oh1HoBTrjjazxz3EyMCbBTIvDJ-mqzhqcR-FqoP06qRH-AqCzkoVvVaOEO3FQDqyX_pNU195x-gmEBKlXFzQkGJr86H5t8zUl8SFQtFpcHSXjqpHy_b15WJxN4miR8-88Ft338ms1FFDLWlFSWrpamvPjOKDNq/s320/dreamina-2026-01-24-8530-Modern%20and%20friendly%20logo%20for%20an%20AI%20compa....jpeg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f1f5f9; }
+    </style>
+</head>
+<body class="p-4 md:p-8 pb-32">
+
+    <div class="max-w-2xl mx-auto">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-extrabold text-slate-900">Progres Mood</h1>
+            <p class="text-slate-500">Grafik suasana hatimu selama 7 hari terakhir.</p>
+        </header>
+
+        <div class="bg-white p-4 rounded-2xl shadow-md">
+            <canvas id="moodChart" height="200"></canvas>
+        </div>
+
+        <div class="mt-8 text-center">
+            <a href="dashboard.html" class="inline-block bg-slate-800 text-white font-semibold py-2 px-6 rounded-full hover:bg-slate-700 transition-colors">
+                &larr; Kembali ke Dasbor
+            </a>
+        </div>
+    </div>
+
+    <!-- Popup Upgrade (diperlukan oleh tombol navbar) -->
+    <div id="popupUpgrade" class="hidden fixed inset-0 bg-gray-900 bg-opacity-60 flex justify-center items-center p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-lg text-center w-full max-w-xs">
+            <h3 class="font-bold text-lg mb-2 text-amber-600">Upgrade ke Versi Pro!</h3>
+            <p class="text-slate-600 mb-4">Dapatkan fitur eksklusif dan dukungan penuh.</p>
+            <p class="text-sm text-slate-500 mb-2">Mulai uji coba gratis 3 hari Anda sekarang!</p>
+            <form onsubmit="alert('Fitur ini memerlukan backend untuk otentikasi. Email: ' + document.getElementById('upgradeEmail').value + ', Password: ' + document.getElementById('upgradePassword').value); return false;">
+                <input type="email" id="upgradeEmail" placeholder="Email Anda" class="w-full px-4 py-2 mb-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition" required>
+                <input type="password" id="upgradePassword" placeholder="Kata Sandi" class="w-full px-4 py-2 mb-4 border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-400 focus:border-amber-400 outline-none transition" required>
+                <button type="submit" class="bg-amber-500 text-white px-6 py-2 rounded-lg font-semibold w-full">Mulai Uji Coba Pro</button>
+            </form>
+            <p class="text-xs text-slate-400 mt-3">Setelah uji coba, donasi Rp 25.000/bulan untuk melanjutkan.</p>
+            <button onclick="tutupUpgrade()" class="mt-4 bg-slate-300 text-slate-800 px-6 py-2 rounded-lg font-semibold w-full">Nanti Saja</button>
+        </div>
+    </div>
+
+    <!-- Popup Pemberitahuan Upgrade (akan muncul setelah 3 hari trial) -->
+    <div id="popupTrialEnd" class="hidden fixed inset-0 bg-gray-900 bg-opacity-60 flex justify-center items-center p-4">
+        <div class="bg-white p-8 rounded-2xl shadow-lg text-center w-full max-w-xs">
+            <h3 class="font-bold text-lg mb-2 text-amber-600">Waktu Uji Coba Habis!</h3>
+            <p class="text-slate-700 mb-4">Halo, Teman! Sudah 3 hari kita bersama. Bagaimana pengalamanmu dengan fitur Pro? Yuk, lanjutkan perjalanan refleksi kita dengan upgrade ke versi penuh hanya dengan donasi Rp 25.000/bulan. Dukunganmu sangat berarti!</p>
+            <button onclick="tampilkanUpgrade(); tutupTrialEnd();" class="bg-amber-500 text-white px-6 py-2 rounded-lg font-semibold w-full mb-2">Upgrade Sekarang!</button>
+            <button onclick="tutupTrialEnd()" class="bg-slate-300 text-slate-800 px-6 py-2 rounded-lg font-semibold w-full">Nanti Dulu</button>
+        </div>
+    </div>
+
+    <!-- Floating Navbar -->
+    <nav class="fixed bottom-0 left-0 right-0 bg-white/80 backdrop-blur-sm border-t border-slate-200">
+        <div class="max-w-md mx-auto flex justify-around items-center h-16">
+            <a href="dashboard.Sekarang, semua halaman utama memiliki navbar yang konsisten dan konten halaman tidak lagi terpotong. Halaman profil pengguna yang baru juga sudah berfungsi sebagaimana mestinya.html" class="flex flex-col items-center justify-center text-slate-600 hover:text-amber-600 transition-colors w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+                <span class="text-xs font-medium">Dasbor</span>
+            </a>
+            <a href="histori.html" class="flex flex-col items-center justify-center text-slate-600 hover:text-amber-600 transition-colors w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span class="text-xs font-medium">Riwayat</span>
+            </a>
+            <a href="progres.html" class="flex flex-col items-center justify-center text-amber-600 font-bold w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
+                <span class="text-xs font-medium">Progres</span>
+            </a>
+            <a href="user-profil.html" class="flex flex-col items-center justify-center text-slate-600 hover:text-amber-600 transition-colors w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
+                <span class="text-xs font-medium">Profil</span>
+            </a>
+            <button onclick="tampilkanInfaq()" class="flex flex-col items-center justify-center text-slate-600 hover:text-amber-600 transition-colors w-1/5">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg>
+                <span class="text-xs font-medium">Donasi</span>
+            </button>
+        </div>
+    </nav>
+
+    <script src="progres.js"></script>
+    <script>
+        function tampilkanInfaq() { document.getElementById('popupInfaq').classList.remove('hidden'); }
+        function tutupInfaq() { document.getElementById('popupInfaq').classList.add('hidden'); }
+    </script>
+</body>
+</html>
